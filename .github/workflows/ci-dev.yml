@@ -410,4 +410,5 @@ jobs:
           set -euo pipefail
           envsubst < infra/stacks/gateway-stack.yml | docker --context swarm stack deploy -c - gate
           envsubst < infra/stacks/app-stack.yml | docker --context swarm stack deploy -c - apps
+          envsubst < infra/stacks/workers-stack.yml | docker --context swarm stack deploy -c - workers
           envsubst < infra/stacks/frontend-stack.yml | docker --context swarm stack deploy -c - front
